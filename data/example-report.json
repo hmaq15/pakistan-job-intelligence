@@ -1,0 +1,20 @@
+{
+  "report_title": "Example daily creative job scan",
+  "report_date": "2026-12-18",
+  "source": "Example only — not real vacancies",
+  "opportunities": [
+    {
+      "title": "Senior Video Editor",
+      "company": "Example Production Studio",
+      "location": "Clifton, Karachi · Hybrid",
+      "salary_monthly_pkr": 250000,
+      "candidate_fit_score": 85,
+      "vacancy_confidence_score": 90,
+      "status": "New",
+      "application_url": "https://example.com/careers",
+      "requirements_summary": "Example payload only. Replace with a verified vacancy before use.",
+      "application_requirements": ["CV", "Portfolio / showreel"],
+      "source": "Example only"
+    }
+  ]
+}
