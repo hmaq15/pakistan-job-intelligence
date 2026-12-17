@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="Personal job intelligence dashboard for Pakistan and remote creative opportunities.">
+  <title>Pakistan Job Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Pakistan Job Intelligence home">
+        <span class="brand-mark">PJ<span>·</span></span>
+        <span><strong>JOB INTELLIGENCE</strong><small>PAKISTAN / PERSONAL EDITION</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="navigation">
+        <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-item" data-view="opportunities"><span>⌕</span> Opportunities <b id="nav-op-count">0</b></button>
+        <button class="nav-item" data-view="saved"><span>☆</span> Saved jobs</button>
+        <button class="nav-item" data-view="applications"><span>▤</span> Applications</button>
+        <button class="nav-item" data-view="reports"><span>◷</span> Daily reports</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="profile-chip"><div class="avatar">HM</div><div><strong>Personal workspace</strong><small>Candidate profile · v1</small></div></div>
+        <div class="side-foot">BUILT FOR A BETTER<br>SEARCH, NOT MORE NOISE.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">PERSONAL WORKSPACE <span>/</span> <b id="current-crumb">OVERVIEW</b></div>
+        <div class="top-actions"><span class="live-dot"></span><span>LOCAL DATA</span><button class="icon-button" id="export-btn" title="Export your data">⇧</button></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">THURSDAY, 17 DECEMBER 2026 · KARACHI</div><h1>Your next move,<br><em>thoughtfully found.</em></h1><p class="subhead">A focused intelligence desk for creative work worth moving for.</p></div>
+          <button class="primary-btn" id="add-job-top">＋ Add opportunity</button>
+        </div>
+        <div class="criteria-strip">
+          <div><small>MINIMUM SALARY</small><strong>PKR 220,000 <i>/ month</i></strong></div>
+          <div><small>IN-PERSON / HYBRID</small><strong>DHA + Clifton <i>Karachi</i></strong></div>
+          <div><small>REMOTE</small><strong>Pakistan eligible <i>only</i></strong></div>
+          <div><small>FIT THRESHOLD</small><strong>80% <i>and above</i></strong></div>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">SEARCH PULSE</div><h2>The overview</h2></div><span class="muted" id="last-updated">No report imported yet</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-label">QUALIFIED OPPORTUNITIES <span>↗</span></div><div class="metric-value" id="metric-qualified">0</div><div class="metric-note">Meets current filters</div></article>
+          <article class="metric-card"><div class="metric-label">SALARY TO VERIFY <span>◌</span></div><div class="metric-value" id="metric-verify">0</div><div class="metric-note">Compensation not disclosed</div></article>
+          <article class="metric-card"><div class="metric-label">SAVED FOR REVIEW <span>☆</span></div><div class="metric-value" id="metric-saved">0</div><div class="metric-note">Your shortlist</div></article>
+          <article class="metric-card"><div class="metric-label">IN PROGRESS <span>→</span></div><div class="metric-value" id="metric-progress">0</div><div class="metric-note">Applications being tracked</div></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="panel-head"><div><div class="eyebrow">HIGH-CONFIDENCE MATCHES</div><h3>Worth a closer look</h3></div><button class="text-btn" data-goto="opportunities">All opportunities →</button></div><div id="featured-list" class="job-list empty-state">Your shortlist will appear here after you import a report or add a role.</div></section>
+          <section class="panel report-panel"><div class="eyebrow">DAILY INTELLIGENCE</div><h3>Seven days.<br>One clear picture.</h3><p>Daily scans are scheduled in ChatGPT. Bring each report into this workspace to build a searchable record of opportunities and progress.</p><button class="outline-btn" data-goto="reports">Open report archive →</button><div class="report-count"><strong id="report-count">0</strong><span>reports imported</span></div></section>
+        </div>
+        <section class="panel standards-panel"><div class="panel-head"><div><div class="eyebrow">THE QUALITY BAR</div><h3>Two scores. Never confused.</h3></div></div><div class="score-explain"><div><span class="score-sample fit">86%</span><div><strong>Candidate fit</strong><p>How closely the role matches your experience, skills, seniority, industry and work preferences.</p></div></div><div><span class="score-sample conf">92%</span><div><strong>Vacancy confidence</strong><p>How credible, current and actionable the listing appears. A strong fit is not proof that a vacancy is real.</p></div></div></div></section>
+      </section>
+
+      <section class="view" id="view-opportunities">
+        <div class="page-heading compact"><div><div class="eyebrow">DISCOVERY / ALL SOURCES</div><h1>Opportunities</h1><p class="subhead">Every lead, clearly qualified and traceable to its source.</p></div><button class="primary-btn" id="add-job">＋ Add opportunity</button></div>
+        <div class="filter-bar"><input id="search-input" type="search" placeholder="Search title, company, skills…"><select id="salary-filter"><option value="all">All salary statuses</option><option value="meets">At or above PKR 220k</option><option value="undisclosed">Salary not disclosed</option></select><select id="status-filter"><option value="all">All statuses</option><option>New</option><option>Review</option><option>Applied</option><option>Interview</option><option>Rejected</option><option>Offer</option><option>Closed</option></select><select id="sort-filter"><option value="fit">Sort: best fit</option><option value="recent">Sort: newest first</option><option value="salary">Sort: salary high to low</option></select></div>
+        <div class="result-meta"><span id="result-count">0 opportunities</span><span>Salary below floor is excluded from qualified results.</span></div>
+        <div id="opportunity-list" class="job-list"><div class="empty-card">No opportunities yet. Import a daily report or add a role manually.</div></div>
+      </section>
+
+      <section class="view" id="view-saved">
+        <div class="page-heading compact"><div><div class="eyebrow">YOUR SHORTLIST</div><h1>Saved jobs</h1><p class="subhead">The roles you want to come back to.</p></div></div>
+        <div id="saved-list" class="job-list"><div class="empty-card">Nothing saved yet.</div></div>
+      </section>
+
+      <section class="view" id="view-applications">
+        <div class="page-heading compact"><div><div class="eyebrow">YOUR PIPELINE</div><h1>Applications</h1><p class="subhead">Keep the next action visible, from first review to offer.</p></div></div>
+        <div class="pipeline-summary" id="pipeline-summary"></div>
+        <div id="application-list" class="job-list"><div class="empty-card">No applications being tracked yet.</div></div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="page-heading compact"><div><div class="eyebrow">SEARCH HISTORY / DAILY SCANS</div><h1>Daily reports</h1><p class="subhead">Import reports from ChatGPT and preserve the full seven-day search history.</p></div><button class="primary-btn" id="import-btn">⇩ Import report</button></div>
+        <div class="import-box"><div class="import-icon">⇧</div><div><strong>Bring in a daily report</strong><p>Import a PJID JSON file to add opportunities and retain the report date. You can also use the sample schema in the repository README.</p></div><button class="outline-btn" id="import-btn-2">Choose JSON file</button><input type="file" id="file-input" accept=".json,application/json" hidden></div>
+        <div class="section-head"><div><div class="eyebrow">ARCHIVE</div><h2>Search history</h2></div><span class="muted">Stored in this browser</span></div>
+        <div id="report-list" class="report-list"><div class="empty-card">No reports imported. Your ChatGPT automation runs separately; import each report here to archive it.</div></div>
+      </section>
+
+      <footer><span>PAKISTAN JOB INTELLIGENCE <b>·</b> PERSONAL EDITION 1.0</span><span>Evidence first. Fit second. No invented vacancies.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="job-dialog">
+    <form id="job-form" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">OPPORTUNITY RECORD</div><h2>Add a role</h2></div><button class="icon-button" type="button" id="close-dialog">×</button></div>
+      <div class="form-grid">
+        <label class="full">Job title<input name="title" required placeholder="e.g. Creative Producer"></label>
+        <label>Company<input name="company" required placeholder="Company name"></label>
+        <label>Location / arrangement<input name="location" placeholder="DHA Phase 6, Karachi / Hybrid"></label>
+        <label>Monthly salary (PKR)<input name="salary" type="number" min="0" placeholder="Leave blank if undisclosed"></label>
+        <label>Candidate fit (%)<input name="fit" type="number" min="0" max="100" value="80"></label>
+        <label>Vacancy confidence (%)<input name="confidence" type="number" min="0" max="100" value="70"></label>
+        <label>Status<select name="status"><option>New</option><option>Review</option><option>Applied</option><option>Interview</option><option>Rejected</option><option>Offer</option><option>Closed</option></select></label>
+        <label class="full">Original job / application link<input name="url" type="url" placeholder="https://…"></label>
+        <label class="full">Skills / notes<textarea name="notes" rows="3" placeholder="Required skills, experience, application details…"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button class="outline-btn" type="button" id="cancel-dialog">Cancel</button><button class="primary-btn" type="submit">Save opportunity</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
