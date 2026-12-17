@@ -58,7 +58,7 @@
         </div>
         <div class="content-grid">
           <section class="panel"><div class="panel-head"><div><div class="eyebrow">HIGH-CONFIDENCE MATCHES</div><h3>Worth a closer look</h3></div><button class="text-btn" data-goto="opportunities">All opportunities →</button></div><div id="featured-list" class="job-list empty-state">Your shortlist will appear here after you import a report or add a role.</div></section>
-          <section class="panel report-panel"><div class="eyebrow">DAILY INTELLIGENCE</div><h3>Seven days.<br>One clear picture.</h3><p>Daily scans are scheduled in ChatGPT. Bring each report into this workspace to build a searchable record of opportunities and progress.</p><button class="outline-btn" data-goto="reports">Open report archive →</button><div class="report-count"><strong id="report-count">0</strong><span>reports imported</span></div></section>
+          <section class="panel report-panel"><div class="eyebrow">DAILY INTELLIGENCE</div><h3>Seven days.<br>One clear picture.</h3><p>Daily scans publish into the shared job feed. Open this dashboard to see the latest report and opportunities as they arrive.</p><button class="outline-btn" data-goto="reports">Open report archive →</button><div class="report-count"><strong id="report-count">0</strong><span>reports imported</span></div></section>
         </div>
         <section class="panel standards-panel"><div class="panel-head"><div><div class="eyebrow">THE QUALITY BAR</div><h3>Two scores. Never confused.</h3></div></div><div class="score-explain"><div><span class="score-sample fit">86%</span><div><strong>Candidate fit</strong><p>How closely the role matches your experience, skills, seniority, industry and work preferences.</p></div></div><div><span class="score-sample conf">92%</span><div><strong>Vacancy confidence</strong><p>How credible, current and actionable the listing appears. A strong fit is not proof that a vacancy is real.</p></div></div></div></section>
       </section>
@@ -82,9 +82,9 @@
       </section>
 
       <section class="view" id="view-reports">
-        <div class="page-heading compact"><div><div class="eyebrow">SEARCH HISTORY / DAILY SCANS</div><h1>Daily reports</h1><p class="subhead">Import reports from ChatGPT and preserve the full seven-day search history.</p></div><button class="primary-btn" id="import-btn">⇩ Import report</button></div>
-        <div class="import-box"><div class="import-icon">⇧</div><div><strong>Bring in a daily report</strong><p>Import a PJID JSON file to add opportunities and retain the report date. You can also use the sample schema in the repository README.</p></div><button class="outline-btn" id="import-btn-2">Choose JSON file</button><input type="file" id="file-input" accept=".json,application/json" hidden></div>
-        <div class="section-head"><div><div class="eyebrow">ARCHIVE</div><h2>Search history</h2></div><span class="muted">Stored in this browser</span></div>
+        <div class="page-heading compact"><div><div class="eyebrow">SEARCH HISTORY / DAILY SCANS</div><h1>Daily reports</h1><p class="subhead">Reports from the daily ChatGPT scan appear here automatically when the cloud connection is active.</p></div><button class="primary-btn" id="import-btn">⇩ Import report</button></div>
+        <div class="import-box"><div class="import-icon">⇧</div><div><strong>Live daily report feed</strong><p>Scheduled reports appear here automatically through the connected database. Manual JSON import remains available as a backup.</p></div><button class="outline-btn" id="import-btn-2">Choose JSON file</button><input type="file" id="file-input" accept=".json,application/json" hidden></div>
+        <div class="section-head"><div><div class="eyebrow">ARCHIVE</div><h2>Search history</h2></div><span class="muted">Synced from cloud reports + local imports</span></div>
         <div id="report-list" class="report-list"><div class="empty-card">No reports imported. Your ChatGPT automation runs separately; import each report here to archive it.</div></div>
       </section>
 
