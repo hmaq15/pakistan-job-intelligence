@@ -48,9 +48,16 @@
       status("Cloud workspace created", "connected");
     }
   }
+  async function loadDailyReports() {
+    const { data, error } = await client.from("pji_daily_reports")
+      .select("report_date,report_title,payload,summary,updated_at")
+      .order("report_date", { ascending: false });
+    if (error) throw error;
+    window.PJIApplyDailyReports(data || []);
+  }
   function subscribe() {
     if (channel) client.removeChannel(channel);
-    channel = client.channel("pji-workspace-"+user.id)
+    channel = client.channel("pji-live-"+user.id)
       .on("postgres_changes", {
         event: "*", schema: "public", table: "pji_workspaces",
         filter: "user_id=eq."+user.id
@@ -59,7 +66,17 @@
           applyingRemote = true;
           window.PJIApplyRemoteData(payload.new.workspace);
           applyingRemote = false;
-          status("Live update received · "+new Date().toLocaleTimeString(), "connected");
+          status("Workspace synced · "+new Date().toLocaleTimeString(), "connected");
+        }
+      })
+      .on("postgres_changes", {
+        event: "*", schema: "public", table: "pji_daily_reports"
+      }, async () => {
+        try {
+          await loadDailyReports();
+          status("New daily report received · "+new Date().toLocaleTimeString(), "connected");
+        } catch (e) {
+          status("Report sync failed · "+e.message, "error");
         }
       }).subscribe();
   }
@@ -70,6 +87,7 @@
       authBtn.textContent = "Sign out";
       authBtn.onclick = signOut;
       await loadWorkspace();
+      await loadDailyReports();
       subscribe();
     } else {
       authBtn.textContent = "Connect cloud";
@@ -81,6 +99,7 @@
   async function signOut() {
     await client.auth.signOut();
     user = null;
+    if (channel) { await client.removeChannel(channel); channel=null; }
     authBtn.textContent = "Connect cloud";
     authBtn.onclick = () => authDialog.showModal();
     status("Signed out · local copy remains on this device", "pending");
