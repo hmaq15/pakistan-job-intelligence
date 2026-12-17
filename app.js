@@ -6,7 +6,9 @@ function loadData() {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
   catch { return structuredClone(DEFAULTS); }
 }
-function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); render(); }
+function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); render(); window.PJICloudSave?.(data); }
+window.PJIGetData = () => data;
+window.PJIApplyRemoteData = remote => { data = { ...DEFAULTS, ...remote }; localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); render(); };
 function uid() { return "pji-" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function esc(value="") { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function money(n) { return Number(n).toLocaleString("en-PK"); }
