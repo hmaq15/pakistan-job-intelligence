@@ -1,121 +1,98 @@
 # Pakistan Job Intelligence
 
-Personal job-intelligence dashboard for creative roles in Pakistan and eligible international remote opportunities.
+A personal, source-transparent job intelligence dashboard for creative roles in Pakistan and eligible international remote opportunities.
 
 ## Website
 
-After GitHub Pages is enabled, the permanent site URL is:
+Permanent URL (after GitHub Pages is enabled):
 https://hmaq15.github.io/pakistan-job-intelligence/
 
-Website code updates publish to the same URL. Visitors may need to refresh or wait for the GitHub Pages deployment/cache to update.
+Website code updates publish to the same URL. New daily job reports are stored in Supabase and delivered to signed-in browsers through Supabase Realtime.
 
-## Current candidate filters
+## Candidate filters
 
 - In-person/hybrid: DHA or Clifton, Karachi only.
 - Remote: anywhere in Pakistan, or international roles that explicitly accept Pakistan-based applicants.
-- Salary floor: PKR 220,000/month. Below-floor disclosed salaries are not qualified.
-- Undisclosed salary remains a separate verification category.
-- Candidate fit threshold: 80%+.
-- Vacancy confidence is scored separately.
-- Mid-level roles; no internships, graduate schemes or clearly junior roles.
+- Minimum salary: PKR 220,000/month. Disclosed salaries below this are excluded.
+- Salary undisclosed: separate verification list; never counted as qualified.
+- Candidate fit: 80%+. Vacancy confidence is a separate score.
+- Mid-level roles only; exclude internships, graduate schemes and clearly junior work.
 
-## Realtime cloud workspace
+## Backend provisioned
 
-The app now includes an optional Supabase backend integration:
-- Authenticated email/password sign-in.
-- Per-user cloud workspace storage.
-- Row Level Security (RLS) so a signed-in user can only read/write their own workspace.
-- Realtime database subscription for changes across devices.
-- Local browser storage remains as a fallback when cloud is not configured or the user is signed out.
+Supabase project:
+- Project ref: `zufolbdhyhmqieudrtcg`
+- Region: Asia-Pacific (Mumbai)
+- Project URL: `https://zufolbdhyhmqieudrtcg.supabase.co`
+- Tables: `public.pji_workspaces` and `public.pji_daily_reports`
+- Row Level Security is enabled on both tables.
+- The dashboard uses the public publishable key in `backend-config.js`; it is safe for browser use. Never use a service-role key in frontend code.
 
-### Setup required (one-time)
+### Authentication
 
-The Supabase project must be created and connected by the repository owner. Do not publish service-role keys or database passwords.
+1. Open the website and select **Connect cloud**.
+2. Create an account with your email and a password.
+3. Confirm your email if Supabase asks you to.
+4. Sign in. The first signed-in browser creates the private workspace row.
+5. Use the same account on your phone and computer to sync your saved jobs and applications.
 
-1. Create a Supabase project at https://supabase.com/dashboard.
-2. In the Supabase SQL Editor, run the complete script in `supabase/schema.sql`.
-3. In Supabase Project Settings → API, copy the **Project URL** and **anon/public key**.
-4. In this repository, copy `backend-config.example.js` to a new file named `backend-config.js`.
-5. Replace the placeholders in `backend-config.js` with the Project URL and anon/public key.
-6. Commit the new `backend-config.js` to the repository. These two values are public browser credentials; the RLS policies in the SQL schema protect the data. Never use the `service_role` key.
-7. In Supabase Authentication settings, configure the site URL and allowed redirect URL to your GitHub Pages URL.
-8. Open the website, choose **Connect cloud**, create your account, and sign in.
+In Supabase Authentication → URL Configuration, set the Site URL to the GitHub Pages URL and add that URL to the allowed redirect URLs if email confirmation is enabled.
 
-The first successful sign-in creates a cloud copy from that browser if no cloud workspace exists. If a cloud workspace already exists, it loads that copy into the browser. Subsequent edits are saved to the cloud and broadcast to other signed-in sessions.
+## Automatic daily report feed
 
-### Important
+The existing ChatGPT task **Creative Job Dashboard** remains scheduled daily at 9:00 AM Asia/Karachi for seven runs (18–24 December 2026). Its instructions now require:
+- A structured JSON payload for qualifying jobs and salary-undisclosed leads.
+- An upsert to `public.pji_daily_reports`, keyed by report date.
+- A verification of the database write, and an explicit sync failure notice if it fails.
+- No roles with disclosed pay below PKR 220,000 and no roles below 80% candidate fit.
 
-- The repository currently contains a placeholder config. Until a real Supabase project is created and configured, the site remains in local-only mode.
-- This integration syncs workspace data; it does not yet connect the ChatGPT daily job-search automation to Supabase.
-- The public website code and public anon key are not secrets. The database's RLS policy is the security boundary. Never add a service-role key, password, or private token to this repository.
-- This is a personal workspace; do not share your login.
+The signed-in dashboard reads these report rows and subscribes to Realtime changes. A new successful database upsert refreshes the report and opportunity list without a manual JSON import. Manual import remains as a backup.
 
-## Importing daily reports
-
-The ChatGPT automation is still separate from this site. Until an ingestion endpoint is configured, import a report manually using **Daily reports → Import report**. The dashboard supports a JSON object with an `opportunities`, `jobs` or `results` array.
-
-Example:
-
-```json
-{
-  "report_title": "Daily creative job scan",
-  "report_date": "2026-12-18",
-  "source": "ChatGPT daily automation",
-  "opportunities": [
-    {
-      "title": "Creative Producer",
-      "company": "Example Studio",
-      "location": "DHA Phase 6, Karachi · Hybrid",
-      "salary_monthly_pkr": 250000,
-      "candidate_fit_score": 86,
-      "vacancy_confidence_score": 91,
-      "application_url": "https://example.com/jobs/creative-producer",
-      "requirements_summary": "3+ years production experience; portfolio required.",
-      "application_requirements": ["CV", "Portfolio / showreel"],
-      "source": "Employer careers page"
-    }
-  ]
-}
-```
-
-The example is illustrative only, not a real vacancy.
+**Operational caveat:** The updated automation instructions are in place, but the first scheduled write has not run yet. The live report feed is therefore awaiting its first automation execution. Check the first report after 18 December to verify the automation's Supabase tool call succeeds.
 
 ## Features
 
-- Overview and qualified-match shortlist.
+- Overview metrics and qualified-match shortlist.
 - Search, salary, status and sorting filters.
 - Saved jobs and application pipeline.
 - Daily report archive.
 - Manual opportunity entry.
-- JSON import and export backup.
-- Supabase-backed cross-device sync when configured.
-- Local-storage fallback.
+- JSON import and workspace export.
+- Supabase email/password authentication.
+- Per-user cloud persistence and cross-device Realtime updates.
+- Local-storage fallback when signed out or offline.
+
+## Security and privacy
+
+- Workspace records are private to their authenticated owner through RLS.
+- Daily report rows are readable only by authenticated users.
+- Only the authorized Supabase integration writes daily report rows; the browser has no insert/update policy on that table.
+- Do not commit passwords, service-role keys, or private tokens.
+- The job listings themselves are sourced from public postings; imported records are not proof a vacancy remains open. The report must show source and date checked.
 
 ## Deployment
 
-Enable GitHub Pages in repository Settings → Pages:
-- Source: Deploy from a branch
-- Branch: `main`
-- Folder: `/ (root)`
-
-The GitHub Pages setting is not enabled automatically by a repository file commit. The owner must enable it once.
-
-## Limitations / next milestones
-
-1. Configure the Supabase project and credentials (required for cross-device sync).
-2. Build a secure automation ingestion endpoint so daily ChatGPT reports can populate the database automatically.
-3. Add browser/mobile push notifications through a supported delivery service.
-4. Add detailed application checklists, deadlines, recruiter contacts and verification history.
-5. Add source freshness checks and vacancy expiry tracking.
+GitHub Pages still needs its one-time activation:
+1. Open repository Settings → Pages.
+2. Choose **Deploy from a branch**.
+3. Select branch `main` and folder `/ (root)`.
+4. Save and wait for deployment.
 
 ## Project structure
 
 - `index.html` — dashboard layout and dialogs.
 - `styles.css` — responsive styling.
-- `app.js` — UI, filtering, local cache, import/export.
-- `cloud-sync.js` — Supabase authentication and realtime sync.
-- `backend-config.example.js` — public config template.
-- `supabase/schema.sql` — database schema and RLS policies.
+- `app.js` — dashboard, filtering, report normalization and import/export.
+- `cloud-sync.js` — authentication, private workspace sync, report query and Realtime subscriptions.
+- `backend-config.js` — public Supabase URL and publishable key.
+- `supabase/schema.sql` — full database schema reference.
+
+## Limitations / next milestones
+
+1. Enable GitHub Pages and create/sign into the Supabase account on the website.
+2. Verify the first automated daily report writes to Supabase.
+3. Add mobile push notifications if the browser notification permission and delivery mechanism are configured.
+4. Add richer application checklists, due dates, recruiter contact cards and vacancy status history.
 
 ## License
 
