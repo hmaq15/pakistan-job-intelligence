@@ -59,13 +59,25 @@ function card(job) {
   const sal=salaryState(job);
   const salary=sal==="undisclosed"?"Salary not disclosed":sal==="below"?"Below salary floor":"PKR "+money(job.salary)+"/mo";
   const status=job.status||"New";
+  const requirements=Array.isArray(job.application_requirements)?job.application_requirements:[];
+  const requirementHtml=requirements.length?'<div class="job-tags">'+requirements.slice(0,8).map(r=>'<span class="tag">'+esc(r)+'</span>').join("")+'</div>':"";
+  const detailParts=[
+    job.vacancy_status?'Vacancy: '+job.vacancy_status:'',
+    job.date_checked?'Checked: '+job.date_checked:'',
+    job.deadline?'Deadline: '+job.deadline:'',
+    job.application_method?'How to apply: '+job.application_method:'',
+    job.application_contact?'Contact: '+job.application_contact:'',
+    job.culture_evidence?'Culture: '+job.culture_evidence:''
+  ].filter(Boolean);
   return `<article class="job-card">
     <div><h3 class="job-title">${esc(job.title)}</h3><div class="job-company">${esc(job.company)} · ${esc(job.location||"Location not stated")}</div>
       <div class="job-tags"><span class="tag ${sal==="meets"?"good":sal==="undisclosed"?"warn":""}">${salary}</span><span class="tag">${esc(status)}</span>${job.source?'<span class="tag">'+esc(job.source)+'</span>':''}</div>
-      ${job.notes?'<p class="muted" style="line-height:1.6;margin:12px 0 0">'+esc(job.notes).slice(0,260)+'</p>':''}
+      ${job.notes?'<p class="muted" style="line-height:1.6;margin:12px 0 0">'+esc(job.notes).slice(0,420)+'</p>':''}
+      ${requirementHtml}
+      ${detailParts.length?'<details class="job-details"><summary>Application & verification details</summary><p>'+detailParts.map(esc).join('<br>')+'</p></details>':''}
     </div>
     <div class="job-meta"><div class="salary">${job.fit??"—"}% fit</div><div class="scores">CONF. <b>${job.confidence??"—"}%</b></div>
-      <div class="job-actions"><button class="mini-btn" data-save="${esc(job.id)}">${saved?"★ Saved":"☆ Save"}</button><button class="mini-btn" data-status="${esc(job.id)}">Update</button>${job.url?'<a class="mini-btn" href="'+esc(job.url)+'" target="_blank" rel="noopener">Open ↗</a>':''}</div>
+      <div class="job-actions"><button class="mini-btn" data-save="${esc(job.id)}">${saved?"★ Saved":"☆ Save"}</button><button class="mini-btn" data-status="${esc(job.id)}">Update</button>${job.url?'<a class="mini-btn" href="'+esc(job.url)+'" target="_blank" rel="noopener">Apply ↗</a>':''}${job.employer_url?'<a class="mini-btn" href="'+esc(job.employer_url)+'" target="_blank" rel="noopener">Employer ↗</a>':''}</div>
     </div>
   </article>`;
 }
@@ -123,7 +135,7 @@ function normalizeOpportunity(raw, reportDate) {
   const salary=raw.salary_monthly_pkr ?? raw.salary_pkr_monthly ?? raw.salary ?? null;
   const role=raw.title || raw.role || raw.job_title || "Untitled role";
   const company=raw.company || raw.employer || raw.organization || "Employer not stated";
-  return {id:uid(),title:String(role),company:String(company),location:raw.location||raw.work_arrangement||"Not stated",salary:salary===""?null:salary==null?null:Number(salary),fit:Number(raw.candidate_fit_score??raw.fit_score??raw.fit??0),confidence:Number(raw.vacancy_confidence_score??raw.confidence_score??raw.confidence??0),status:raw.status||"New",url:raw.application_url||raw.url||raw.source_url||"",notes:raw.notes||raw.requirements_summary||raw.summary||"",date:raw.date_found||raw.checked_at||reportDate||new Date().toISOString().slice(0,10),source:raw.source||"Imported report",application_requirements:raw.application_requirements||raw.requirements||[]};
+  return {id:uid(),title:String(role),company:String(company),location:raw.location||raw.work_arrangement||"Not stated",salary:salary===""?null:salary==null?null:Number(salary),fit:Number(raw.candidate_fit_score??raw.fit_score??raw.fit??0),confidence:Number(raw.vacancy_confidence_score??raw.confidence_score??raw.confidence??0),status:raw.status||"New",url:raw.application_url||raw.url||raw.source_url||"",employer_url:raw.employer_url||"",notes:raw.notes||raw.requirements_summary||raw.summary||"",date:raw.date_found||raw.date_checked||raw.checked_at||reportDate||new Date().toISOString().slice(0,10),date_checked:raw.date_checked||raw.checked_at||"",vacancy_status:raw.vacancy_status||"",deadline:raw.deadline||"",application_method:raw.application_method||"",application_contact:raw.application_contact||"",culture_evidence:raw.culture_evidence||"",source:raw.source||"Imported report",application_requirements:raw.application_requirements||raw.requirements||[]};
 }
 function importReport(obj) {
   const reportDate=obj.report_date||obj.date||obj.generated_at||new Date().toISOString().slice(0,10);
