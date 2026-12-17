@@ -35,7 +35,7 @@
     <main class="main">
       <header class="topbar">
         <div class="crumb">PERSONAL WORKSPACE <span>/</span> <b id="current-crumb">OVERVIEW</b></div>
-        <div class="top-actions"><span class="live-dot"></span><span>LOCAL DATA</span><button class="icon-button" id="export-btn" title="Export your data">⇧</button></div>
+        <div class="top-actions"><span class="live-dot"></span><span id="cloud-status" data-state="pending">LOCAL MODE</span><button class="outline-btn cloud-btn" id="cloud-auth-btn">Connect cloud</button><button class="icon-button" id="export-btn" title="Export your data">⇧</button></div>
       </header>
 
       <section class="view active" id="view-overview">
@@ -109,7 +109,11 @@
       <div class="dialog-actions"><button class="outline-btn" type="button" id="cancel-dialog">Cancel</button><button class="primary-btn" type="submit">Save opportunity</button></div>
     </form>
   </dialog>
+  <dialog id="cloud-dialog"><form id="cloud-form" method="dialog"><div class="dialog-head"><div><div class="eyebrow">PRIVATE CLOUD WORKSPACE</div><h2>Connect your account</h2></div><button class="icon-button" type="button" id="cloud-close">×</button></div><p class="muted" style="line-height:1.7">Sign in to sync saved jobs, applications and reports across devices. Your workspace is protected by account-level database rules.</p><div class="form-grid"><label class="full">Email<input name="email" type="email" required placeholder="you@example.com"></label><label class="full">Password<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label></div><p id="cloud-message" class="muted" aria-live="polite"></p><div class="dialog-actions"><button class="outline-btn" type="button" id="cloud-cancel">Close</button><button class="outline-btn" type="button" id="cloud-signup">Create account</button><button class="primary-btn" type="submit">Sign in</button></div></form></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="backend-config.js"></script>
   <script src="app.js"></script>
+  <script src="cloud-sync.js"></script>
 </body>
 </html>
