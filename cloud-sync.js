@@ -133,7 +133,7 @@
     if (!client) { say("Add your Supabase project URL and anon key to backend-config.js first."); return; }
     const email=authForm.email.value.trim(), password=authForm.password.value;
     if (!email || password.length < 8) { say("Enter your email and a password with at least 8 characters."); return; }
-    const { error } = await client.auth.signUp({email,password});
+    const { error } = await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
     say(error ? error.message : "Account created. Check your email if confirmation is enabled, then sign in.");
   });
   authForm?.addEventListener("submit", async e => {
