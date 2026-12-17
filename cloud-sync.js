@@ -95,7 +95,7 @@
       user = session?.user || null;
       if (user) {
         setTimeout(async () => {
-          try { await loadWorkspace(); subscribe(); }
+          try { await loadWorkspace(); await loadDailyReports(); subscribe(); }
           catch (e) { status("Cloud error · "+e.message, "error"); }
         }, 0);
       } else {
