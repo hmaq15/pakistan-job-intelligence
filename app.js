@@ -22,7 +22,7 @@ window.PJIApplyDailyReports = rows => {
   const cloudReports = [];
   for (const row of rows || []) {
     const payload = row.payload || {};
-    const rawJobs = payload.opportunities || payload.jobs || payload.results || [];
+    const rawJobs = [...(payload.opportunities || payload.jobs || payload.results || []), ...(payload.salary_undisclosed || []).map(job => ({...job, salary_monthly_pkr: null, salary: null, salary_status: "undisclosed"}))];
     let count = 0;
     for (const raw of rawJobs) {
       const normalized = normalizeOpportunity(raw, row.report_date);
@@ -43,7 +43,7 @@ function uid() { return "pji-" + Date.now().toString(36) + Math.random().toStrin
 function esc(value="") { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function money(n) { return Number(n).toLocaleString("en-PK"); }
 function salaryState(job) { return job.salary == null || job.salary === "" ? "undisclosed" : Number(job.salary) >= 220000 ? "meets" : "below"; }
-function qualified(job) { return salaryState(job) !== "below" && Number(job.fit ?? 0) >= 80 && job.status !== "Closed" && job.status !== "Rejected"; }
+function qualified(job) { return salaryState(job) === "meets" && Number(job.fit ?? 0) >= 80 && job.status !== "Closed" && job.status !== "Rejected"; }
 function toast(message) { const el=document.getElementById("toast"); el.textContent=message; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2400); }
 function showView(name) {
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
