@@ -1,6 +1,6 @@
-// Public browser configuration. Replace these placeholders after creating
-// your Supabase project. Never put a service_role key in this file.
+// Supabase browser config. The publishable key is intended for public clients;
+// Row Level Security protects database access. Never put a service_role key here.
 window.PJI_SUPABASE_CONFIG = {
-  url: "",
-  anonKey: ""
+  url: "https://zufolbdhyhmqieudrtcg.supabase.co",
+  anonKey: "sb_publishable_NIgL0devMWzWBADB1ovsFA_NbIcepc_"
 };
