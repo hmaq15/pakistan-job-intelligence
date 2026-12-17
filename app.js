@@ -38,8 +38,6 @@ window.PJIApplyDailyReports = rows => {
   data.reports = [...cloudReports,...localReports];
   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
   render();
-const liveDateEl=document.getElementById("live-date");
-if(liveDateEl) liveDateEl.textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Karachi"}).format(new Date()).toUpperCase()+" · KARACHI";
 };
 function uid() { return "pji-" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function esc(value="") { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -164,3 +162,5 @@ function exportData(){
 }
 document.getElementById("export-btn").addEventListener("click",exportData);
 render();
+const liveDateEl=document.getElementById("live-date");
+if(liveDateEl) liveDateEl.textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Karachi"}).format(new Date()).toUpperCase()+" · KARACHI";
